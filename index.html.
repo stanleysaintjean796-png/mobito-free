@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090914">
+<title>MOBITO FREE - Anime</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090914;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;background:#111124;
+ display:flex;justify-content:space-between;
+ align-items:center;
+}
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+.logo span{color:white}
+.hero{
+ padding:35px 20px;
+ background:linear-gradient(130deg,#34205e,#111124);
+}
+.hero h1{font-size:32px}
+button{
+ background:#8b5cf6;color:white;
+ border:0;padding:12px 20px;
+ border-radius:9px;font-weight:bold;
+}
+input{
+ width:100%;padding:14px;
+ border-radius:9px;border:0;
+ margin:20px 0;background:#202033;
+ color:white;
+}
+section{padding:20px}
+.categories{display:flex;gap:10px;flex-wrap:wrap}
+.categories button{background:#25243b}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:14px;
+}
+.anime{
+ background:#171728;border-radius:12px;
+ overflow:hidden;
+}
+.poster{
+ height:150px;display:flex;
+ align-items:center;justify-content:center;
+ font-size:45px;
+ background:linear-gradient(140deg,#583a8f,#19172d);
+}
+.anime h3{padding:0 10px}
+.anime p{padding:0 10px;color:#aaa;font-size:13px}
+footer{text-align:center;padding:25px;color:#999}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">MOBITO <span>FREE</span></div>
+ <div>☰</div>
+</header>
+<div class="hero">
+ <h1>Welcome to MOBITO FREE!</h1>
+ <p>Discover your favorite anime world.</p>
+ <button onclick="document.getElementById('anime').scrollIntoView()">Explore Anime</button>
+</div>
+<section>
+ <input id="search" placeholder="Search anime..." oninput="filterAnime()">
+ <h2>Categories</h2>
+ <div class="categories">
+ <button onclick="showAll()">All</button>
+ <button onclick="filterCategory('Action')">Action</button>
+ <button onclick="filterCategory('Romance')">Romance</button>
+ <button onclick="filterCategory('Adventure')">Adventure</button>
+ </div>
+</section>
+<section id="anime">
+ <h2>Popular Anime</h2>
+ <div class="grid" id="animeGrid">
+ <div class="anime" data-name="Anime Adventure" data-category="Adventure">
+ <div class="poster">⚔️</div>
+ <h3>Anime Adventure</h3><p>Adventure</p>
+ </div>
+ <div class="anime" data-name="Anime Action" data-category="Action">
+ <div class="poster">🔥</div>
+ <h3>Anime Action</h3><p>Action</p>
+ </div>
+ <div class="anime" data-name="Anime Romance" data-category="Romance">
+ <div class="poster">💜</div>
+ <h3>Anime Romance</h3><p>Romance</p>
+ </div>
+ <div class="anime" data-name="Anime Fantasy" data-category="Adventure">
+ <div class="poster">🌟</div>
+ <h3>Anime Fantasy</h3><p>Adventure</p>
+ </div>
+ </div>
+</section>
+<footer>© 2026 MOBITO FREE | All Rights Reserved</footer>
+<script>
+function filterAnime(){
+ let q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.anime').forEach(a=>{
+ a.style.display=a.dataset.name.toLowerCase().includes(q)?'block':'none';
+ });
+}
+function filterCategory(c){
+ document.querySelectorAll('.anime').forEach(a=>{
+ a.style.display=a.dataset.category===c?'block':'none';
+ });
+}
+function showAll(){
+ document.querySelectorAll('.anime').forEach(a=>a.style.display='block');
+}
+</script>
+</body>
+</html>
