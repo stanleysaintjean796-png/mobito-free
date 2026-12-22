@@ -1,234 +1,241 @@
-
 <!DOCTYPE html>
 <html lang="ht">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090914">
 <title>MOBITO FREE - Anime</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#090914;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- padding:18px 20px;background:#111124;
- display:flex;justify-content:space-between;
- align-items:center;position:sticky;top:0;z-index:5;
-}
-.logo{font-size:25px;font-weight:bold;color:#a78bfa}
-.logo span{color:white}
-.hero{
- padding:45px 20px;
- background:linear-gradient(130deg,#49247d,#111124);
-}
-.hero h1{font-size:32px;margin-top:0}
-.hero p{color:#ddd}
-button{
- cursor:pointer;background:#8b5cf6;color:white;
- border:0;padding:12px 18px;border-radius:9px;
- font-weight:bold;
-}
-.search{padding:20px}
-input{
- width:100%;padding:15px;border-radius:9px;
- border:1px solid #39334e;
- background:#202033;color:white;font-size:16px;
-}
+body{margin:0;background:#090914;color:white;font-family:Arial,sans-serif}
+header{padding:16px 20px;background:#111124;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:bold;color:#a78bfa}.logo span{color:white}
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select{background:#202033;color:white;border:1px solid #514879;border-radius:8px;padding:10px;max-width:100%}
+.hero{padding:35px 20px;background:linear-gradient(130deg,#34205e,#111124)}
+.hero h1{font-size:30px;margin-top:0}
+button{background:#8b5cf6;color:white;border:0;padding:12px 16px;border-radius:9px;font-weight:bold;cursor:pointer}
+input{width:100%;padding:14px;border-radius:9px;border:0;margin:20px 0;background:#202033;color:white}
 section{padding:20px}
-.categories{display:flex;gap:9px;flex-wrap:wrap}
+.categories{display:flex;gap:10px;flex-wrap:wrap}
 .categories button{background:#25243b}
-.categories button.active{background:#8b5cf6}
-.grid{
- display:grid;grid-template-columns:repeat(2,1fr);
- gap:14px;
-}
-.anime{
- background:#171728;border-radius:12px;overflow:hidden;
- min-width:0;
-}
-.anime img{
- width:100%;height:220px;object-fit:cover;
- display:block;background:#25243b;
-}
-.anime h3{padding:0 10px;margin-bottom:5px;font-size:15px}
-.anime p{padding:0 10px;color:#aaa;font-size:12px}
-.watch{
- display:block;text-align:center;text-decoration:none;
- background:#8b5cf6;color:white;margin:10px;
- padding:11px;border-radius:8px;font-weight:bold;
-}
-.empty{text-align:center;color:#aaa;padding:25px;display:none}
-.status{text-align:center;color:#aaa;padding:15px}
-footer{
- text-align:center;padding:25px;color:#999;
- background:#111124;margin-top:30px;
-}
-@media(min-width:650px){
- .grid{grid-template-columns:repeat(3,1fr)}
- .anime img{height:270px}
-}
-@media(min-width:950px){
- .grid{grid-template-columns:repeat(5,1fr)}
-}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.anime{background:#171728;border-radius:12px;overflow:hidden;padding-bottom:12px}
+.poster{height:150px;display:flex;align-items:center;justify-content:center;font-size:45px;background:linear-gradient(140deg,#583a8f,#19172d)}
+.anime h3{padding:0 10px;margin-bottom:6px}
+.anime p{padding:0 10px;color:#aaa;font-size:13px}
+.audio{padding:0 10px;display:grid;gap:7px}
+.audio label{font-size:13px;color:#ddd}
+.audio select{width:100%}
+.note{font-size:12px;color:#b9b4cc;line-height:1.4;padding:0 10px}
+footer{text-align:center;padding:25px;color:#999}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.poster{height:180px}}
 </style>
 </head>
-
 <body>
-
 <header>
- <div class="logo">MOBITO <span>FREE</span></div>
- <div>☰</div>
+  <div class="logo">MOBITO <span>FREE</span></div>
+  <div class="controls">
+    <label for="language" id="languageLabel">Lang app la</label>
+    <select id="language" aria-label="App language">
+      <option value="ht">Kreyòl ayisyen</option>
+      <option value="fr">Français</option>
+      <option value="en">English</option>
+      <option value="es">Español</option>
+      <option value="pt">Português</option>
+      <option value="ja">日本語</option>
+      <option value="ar">العربية</option>
+      <option value="zh">中文</option>
+      <option value="ko">한국어</option>
+      <option value="de">Deutsch</option>
+      <option value="it">Italiano</option>
+      <option value="ru">Русский</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+  </div>
 </header>
 
 <div class="hero">
- <h1>Welcome to MOBITO FREE!</h1>
- <p>Discover your favorite anime world.</p>
- <button onclick="document.getElementById('anime').scrollIntoView()">
- Explore Anime
- </button>
+  <h1 id="welcome">Byenveni sou MOBITO FREE!</h1>
+  <p id="tagline">Dekouvri mond anime ou pi renmen yo.</p>
+  <button id="explore" onclick="document.getElementById('anime').scrollIntoView({behavior:'smooth'})">Eksplore anime</button>
 </div>
 
-<section class="search">
- <input id="search" placeholder="Search anime..."
- oninput="filterAnime()">
-
- <h2>Categories</h2>
- <div class="categories">
-  <button class="active" onclick="filterCategory('All',this)">All</button>
-  <button onclick="filterCategory('Action',this)">Action</button>
-  <button onclick="filterCategory('Adventure',this)">Adventure</button>
-  <button onclick="filterCategory('Romance',this)">Romance</button>
-  <button onclick="filterCategory('Fantasy',this)">Fantasy</button>
-  <button onclick="filterCategory('Comedy',this)">Comedy</button>
- </div>
+<section>
+  <input id="search" placeholder="Chèche yon anime..." oninput="filterAnime()">
+  <h2 id="categoriesTitle">Kategori</h2>
+  <div class="categories">
+    <button onclick="showAll()" id="allButton">Tout</button>
+    <button onclick="filterCategory('Action')" id="actionButton">Aksyon</button>
+    <button onclick="filterCategory('Romance')" id="romanceButton">Romans</button>
+    <button onclick="filterCategory('Adventure')" id="adventureButton">Avanti</button>
+  </div>
 </section>
 
 <section id="anime">
- <h2>🔥 Popular Anime</h2>
- <div class="status" id="status">Loading anime...</div>
- <div class="grid" id="animeGrid"></div>
- <div class="empty" id="empty">No anime found!</div>
+  <h2 id="popularTitle">Anime popilè</h2>
+  <div class="grid" id="animeGrid">
+    <div class="anime" data-name="Anime Adventure" data-category="Adventure">
+      <div class="poster">⚔️</div>
+      <h3>Anime Adventure</h3><p class="categoryText">Avanti</p>
+      <div class="audio">
+        <label class="audioLabel">Lang odyo</label>
+        <select class="audioSelect" aria-label="Audio language">
+          <option value="ht">Kreyòl ayisyen</option>
+          <option value="fr">Français</option>
+        </select>
+      </div>
+      <p class="note availability">Chwazi lang odyo a. Son an ap disponib sèlman si videyo anime a gen track sa a.</p>
+    </div>
+    <div class="anime" data-name="Anime Action" data-category="Action">
+      <div class="poster">🔥</div>
+      <h3>Anime Action</h3><p class="categoryText">Aksyon</p>
+      <div class="audio">
+        <label class="audioLabel">Lang odyo</label>
+        <select class="audioSelect" aria-label="Audio language">
+          <option value="ht">Kreyòl ayisyen</option>
+          <option value="fr">Français</option>
+        </select>
+      </div>
+      <p class="note availability">Chwazi lang odyo a. Son an ap disponib sèlman si videyo anime a gen track sa a.</p>
+    </div>
+    <div class="anime" data-name="Anime Romance" data-category="Romance">
+      <div class="poster">💜</div>
+      <h3>Anime Romance</h3><p class="categoryText">Romans</p>
+      <div class="audio">
+        <label class="audioLabel">Lang odyo</label>
+        <select class="audioSelect" aria-label="Audio language">
+          <option value="ht">Kreyòl ayisyen</option>
+          <option value="fr">Français</option>
+        </select>
+      </div>
+      <p class="note availability">Chwazi lang odyo a. Son an ap disponib sèlman si videyo anime a gen track sa a.</p>
+    </div>
+    <div class="anime" data-name="Anime Fantasy" data-category="Adventure">
+      <div class="poster">🌟</div>
+      <h3>Anime Fantasy</h3><p class="categoryText">Avanti</p>
+      <div class="audio">
+        <label class="audioLabel">Lang odyo</label>
+        <select class="audioSelect" aria-label="Audio language">
+          <option value="ht">Kreyòl ayisyen</option>
+          <option value="fr">Français</option>
+        </select>
+      </div>
+      <p class="note availability">Chwazi lang odyo a. Son an ap disponib sèlman si videyo anime a gen track sa a.</p>
+    </div>
+  </div>
 </section>
 
-<footer>
- <h3>MOBITO FREE</h3>
- © 2026 MOBITO FREE | All Rights Reserved
-</footer>
+<style>
+.voice-studio{background:#111124;border:1px solid #393052;border-radius:14px;padding:16px;margin:18px 20px}
+.voice-studio h2{margin-top:0;color:#c4b5fd}.voice-intro{color:#c9c4d8;font-size:14px;line-height:1.5}
+.voice-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px}
+.voice-card{background:#1b1a30;border-radius:12px;padding:13px;border:1px solid #38304f}
+.voice-card h3{margin:0 0 8px}.voice-card label{display:block;font-size:13px;color:#d7d2e6;margin:10px 0 5px}
+.voice-card select,.voice-card input{width:100%;margin:0}
+.voice-status{font-size:12px;color:#facc15;line-height:1.4;margin:10px 0 0}
+</style>
+<section class="voice-studio" id="voiceStudio">
+ <h2>🎙️ MOBITO VOICE STUDIO</h2>
+ <p class="voice-intro">Bay chak pèsonaj yon idantite vwa pa li. Chwazi lang ak emosyon vwa pèsonaj la. Men, odyo reyèl la poko konekte: n ap bezwen fichye doublaj oswa yon sèvis vwa AI pou fè pèsonaj yo pale.</p>
+ <div class="voice-list" id="voiceList"></div>
+</section>
+
+<footer id="footer">© 2026 MOBITO FREE | Tout dwa rezève</footer>
 
 <script>
-let animeList=[];
-let currentCategory="All";
+const translations = {
+ ht:{language:"Lang app la",welcome:"Byenveni sou MOBITO FREE!",tagline:"Dekouvri mond anime ou pi renmen yo.",explore:"Eksplore anime",search:"Chèche yon anime...",categories:"Kategori",all:"Tout",action:"Aksyon",romance:"Romans",adventure:"Avanti",popular:"Anime popilè",audio:"Lang odyo",availability:"Chwazi lang odyo a. Son an ap disponib sèlman si videyo anime a gen track sa a.",footer:"© 2026 MOBITO FREE | Tout dwa rezève"},
+ fr:{language:"Langue de l’application",welcome:"Bienvenue sur MOBITO FREE !",tagline:"Découvrez le monde de vos anime préférés.",explore:"Explorer les anime",search:"Rechercher un anime...",categories:"Catégories",all:"Tout",action:"Action",romance:"Romance",adventure:"Aventure",popular:"Anime populaires",audio:"Langue audio",availability:"Le son sera disponible uniquement si la vidéo possède cette piste audio.",footer:"© 2026 MOBITO FREE | Tous droits réservés"},
+ en:{language:"App language",welcome:"Welcome to MOBITO FREE!",tagline:"Discover the world of your favorite anime.",explore:"Explore Anime",search:"Search anime...",categories:"Categories",all:"All",action:"Action",romance:"Romance",adventure:"Adventure",popular:"Popular Anime",audio:"Audio language",availability:"Audio will work only if the anime video includes this audio track.",footer:"© 2026 MOBITO FREE | All Rights Reserved"},
+ es:{language:"Idioma de la aplicación",welcome:"¡Bienvenido a MOBITO FREE!",tagline:"Descubre el mundo de tus anime favoritos.",explore:"Explorar anime",search:"Buscar anime...",categories:"Categorías",all:"Todo",action:"Acción",romance:"Romance",adventure:"Aventura",popular:"Anime populares",audio:"Idioma de audio",availability:"El audio solo estará disponible si el video incluye esa pista.",footer:"© 2026 MOBITO FREE | Todos los derechos reservados"},
+ pt:{language:"Idioma do aplicativo",welcome:"Bem-vindo ao MOBITO FREE!",tagline:"Descubra o mundo dos seus animes favoritos.",explore:"Explorar anime",search:"Pesquisar anime...",categories:"Categorias",all:"Todos",action:"Ação",romance:"Romance",adventure:"Aventura",popular:"Animes populares",audio:"Idioma do áudio",availability:"O áudio só estará disponível se o vídeo tiver essa faixa.",footer:"© 2026 MOBITO FREE | Todos os direitos reservados"},
+ ja:{language:"アプリの言語",welcome:"MOBITO FREEへようこそ！",tagline:"お気に入りのアニメの世界を発見しよう。",explore:"アニメを見る",search:"アニメを検索...",categories:"カテゴリー",all:"すべて",action:"アクション",romance:"ロマンス",adventure:"冒険",popular:"人気アニメ",audio:"音声言語",availability:"動画に音声トラックがある場合のみ再生できます。",footer:"© 2026 MOBITO FREE"},
+ ar:{language:"لغة التطبيق",welcome:"مرحبًا بك في MOBITO FREE!",tagline:"اكتشف عالم الأنمي المفضل لديك.",explore:"استكشف الأنمي",search:"ابحث عن أنمي...",categories:"الفئات",all:"الكل",action:"أكشن",romance:"رومانسي",adventure:"مغامرة",popular:"أنمي شائع",audio:"لغة الصوت",availability:"سيعمل الصوت فقط إذا كان الفيديو يحتوي على هذا المسار الصوتي.",footer:"© 2026 MOBITO FREE"},
+ zh:{language:"应用语言",welcome:"欢迎来到 MOBITO FREE！",tagline:"探索你最喜欢的动漫世界。",explore:"探索动漫",search:"搜索动漫...",categories:"分类",all:"全部",action:"动作",romance:"爱情",adventure:"冒险",popular:"热门动漫",audio:"音频语言",availability:"只有视频包含对应音轨时，音频才可播放。",footer:"© 2026 MOBITO FREE"},
+ ko:{language:"앱 언어",welcome:"MOBITO FREE에 오신 것을 환영합니다!",tagline:"좋아하는 애니메이션의 세계를 만나보세요.",explore:"애니메이션 탐색",search:"애니메이션 검색...",categories:"카테고리",all:"전체",action:"액션",romance:"로맨스",adventure:"모험",popular:"인기 애니메이션",audio:"오디오 언어",availability:"영상에 해당 오디오 트랙이 있어야 재생됩니다.",footer:"© 2026 MOBITO FREE"},
+ de:{language:"App-Sprache",welcome:"Willkommen bei MOBITO FREE!",tagline:"Entdecke die Welt deiner Lieblings-Anime.",explore:"Anime entdecken",search:"Anime suchen...",categories:"Kategorien",all:"Alle",action:"Action",romance:"Romantik",adventure:"Abenteuer",popular:"Beliebte Anime",audio:"Audiosprache",availability:"Audio funktioniert nur, wenn das Video diese Tonspur enthält.",footer:"© 2026 MOBITO FREE | Alle Rechte vorbehalten"},
+ it:{language:"Lingua dell’app",welcome:"Benvenuto su MOBITO FREE!",tagline:"Scopri il mondo dei tuoi anime preferiti.",explore:"Esplora anime",search:"Cerca anime...",categories:"Categorie",all:"Tutti",action:"Azione",romance:"Romantico",adventure:"Avventura",popular:"Anime popolari",audio:"Lingua audio",availability:"L'audio funziona solo se il video include questa traccia.",footer:"© 2026 MOBITO FREE | Tutti i diritti riservati"},
+ ru:{language:"Язык приложения",welcome:"Добро пожаловать в MOBITO FREE!",tagline:"Откройте мир любимого аниме.",explore:"Смотреть аниме",search:"Поиск аниме...",categories:"Категории",all:"Все",action:"Экшен",romance:"Романтика",adventure:"Приключения",popular:"Популярное аниме",audio:"Язык аудио",availability:"Звук будет работать, только если видео содержит эту аудиодорожку.",footer:"© 2026 MOBITO FREE"},
+ hi:{language:"ऐप की भाषा",welcome:"MOBITO FREE में आपका स्वागत है!",tagline:"अपने पसंदीदा एनीमे की दुनिया खोजें।",explore:"एनीमे देखें",search:"एनीमे खोजें...",categories:"श्रेणियाँ",all:"सभी",action:"एक्शन",romance:"रोमांस",adventure:"साहसिक",popular:"लोकप्रिय एनीमे",audio:"ऑडियो भाषा",availability:"ऑडियो तभी चलेगा जब वीडियो में यह ऑडियो ट्रैक होगा।",footer:"© 2026 MOBITO FREE"}
+};
 
-async function loadAnime(){
- const status=document.getElementById("status");
-
- try{
-  const response=await fetch(
-   "https://api.jikan.moe/v4/top/anime?limit=24"
-  );
-
-  if(!response.ok) throw new Error("API error");
-
-  const result=await response.json();
-  animeList=result.data || [];
-
-  renderAnime(animeList);
-  status.style.display="none";
-
- }catch(error){
-  status.innerHTML=
-   "Unable to load anime. Check your internet and refresh.";
- }
-}
-
-function renderAnime(list){
- const grid=document.getElementById("animeGrid");
- grid.innerHTML="";
-
- list.forEach(anime=>{
-  const card=document.createElement("div");
-  card.className="anime";
-
-  const title=anime.title || "Anime";
-  const image=anime.images?.jpg?.large_image_url ||
-              anime.images?.jpg?.image_url || "";
-
-  const genres=(anime.genres || [])
-   .map(g=>g.name).join(" • ");
-
-  const img=document.createElement("img");
-  img.src=image;
-  img.alt=title;
-  img.loading="lazy";
-  img.onerror=()=>{img.style.display="none"};
-
-  const name=document.createElement("h3");
-  name.textContent=title;
-
-  const description=document.createElement("p");
-  description.textContent=genres || "Anime";
-
-  const link=document.createElement("a");
-  link.className="watch";
-  link.textContent="▶ Watch Anime";
-  link.href="https://www.crunchyroll.com/search?q="
-    +encodeURIComponent(title);
-  link.target="_blank";
-  link.rel="noopener noreferrer";
-
-  card.append(img,name,description,link);
-  grid.appendChild(card);
+function setLanguage(lang){
+ const t=translations[lang]||translations.ht;
+ document.documentElement.lang=lang;
+ document.getElementById('languageLabel').textContent=t.language;
+ document.getElementById('welcome').textContent=t.welcome;
+ document.getElementById('tagline').textContent=t.tagline;
+ document.getElementById('explore').textContent=t.explore;
+ document.getElementById('search').placeholder=t.search;
+ document.getElementById('categoriesTitle').textContent=t.categories;
+ document.getElementById('allButton').textContent=t.all;
+ document.getElementById('actionButton').textContent=t.action;
+ document.getElementById('romanceButton').textContent=t.romance;
+ document.getElementById('adventureButton').textContent=t.adventure;
+ document.getElementById('popularTitle').textContent=t.popular;
+ document.getElementById('footer').textContent=t.footer;
+ document.querySelectorAll('.audioLabel').forEach(e=>e.textContent=t.audio);
+ document.querySelectorAll('.availability').forEach(e=>e.textContent=t.availability);
+ document.querySelectorAll('.categoryText').forEach(e=>{
+   const card=e.closest('.anime');
+   e.textContent=t[card.dataset.category.toLowerCase()]||card.dataset.category;
  });
-
- filterAnime();
 }
+document.getElementById('language').addEventListener('change',e=>setLanguage(e.target.value));
 
 function filterAnime(){
- const q=document.getElementById("search")
-  .value.toLowerCase();
-
- let count=0;
-
- document.querySelectorAll(".anime").forEach(card=>{
-  const title=card.querySelector("h3")
-   .textContent.toLowerCase();
-
-  const genres=card.querySelector("p")
-   .textContent.toLowerCase();
-
-  const matchesSearch=
-   title.includes(q) || genres.includes(q);
-
-  const matchesCategory=
-   currentCategory==="All" ||
-   genres.includes(currentCategory.toLowerCase());
-
-  card.style.display=
-   matchesSearch && matchesCategory ? "block":"none";
-
-  if(matchesSearch && matchesCategory) count++;
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('.anime').forEach(a=>{
+   a.style.display=a.dataset.name.toLowerCase().includes(q)?'block':'none';
  });
-
- document.getElementById("empty").style.display=
-  count===0 ? "block":"none";
 }
-
-function filterCategory(category,button){
- currentCategory=category;
-
- document.querySelectorAll(".categories button")
-  .forEach(b=>b.classList.remove("active"));
-
- button.classList.add("active");
- filterAnime();
+function filterCategory(c){
+ document.querySelectorAll('.anime').forEach(a=>{
+   a.style.display=a.dataset.category===c?'block':'none';
+ });
 }
+function showAll(){
+ document.querySelectorAll('.anime').forEach(a=>a.style.display='block');
+}
+setLanguage('ht');
 
-loadAnime();
+// Pwofil demonstrasyon: chak pèsonaj gen yon idantite vwa apa.
+const characterVoices = [
+ {id:'hero',name:'Ewo prensipal',ht:'Vwa grav ak kouraj',fr:'Voix grave et courageuse'},
+ {id:'friend',name:'Zanmi pèsonaj la',ht:'Vwa dous ak enèjik',fr:'Voix douce et énergique'},
+ {id:'rival',name:'Rival la',ht:'Vwa fonse ak serye',fr:'Voix profonde et sérieuse'}
+];
+function renderVoiceStudio(){
+ const lang=document.getElementById('language').value;
+ const list=document.getElementById('voiceList');
+ list.innerHTML=characterVoices.map(c=>`<div class="voice-card" data-character="${c.id}">
+  <h3>${c.name}</h3>
+  <label>Lang vwa / Langue de voix</label>
+  <select class="character-language" aria-label="Lang vwa ${c.name}">
+   <option value="ht">Kreyòl ayisyen</option><option value="fr">Français</option>
+  </select>
+  <label>Idantite vwa / Identité vocale</label>
+  <select class="character-style" aria-label="Idantite vwa ${c.name}">
+   <option value="${c.id}-default">${c.ht} / ${c.fr}</option>
+   <option value="soft">Vwa dous / Voix douce</option>
+   <option value="deep">Vwa fon / Voix profonde</option>
+   <option value="bright">Vwa klè / Voix vive</option>
+  </select>
+  <label>Emosyon / Émotion</label>
+  <select class="character-emotion" aria-label="Emosyon ${c.name}">
+   <option value="normal">Nòmal / Normal</option><option value="happy">Kontan / Joyeux</option>
+   <option value="sad">Tris / Triste</option><option value="angry">Fache / En colère</option>
+   <option value="surprised">Sezi / Surpris</option>
+  </select>
+  <p class="voice-status">Pwofil la pare; odyo reyèl poko konekte.</p>
+ </div>`).join('');
+}
+renderVoiceStudio();
+document.getElementById('language').addEventListener('change',renderVoiceStudio);
+
 </script>
-
 </body>
 </html>
+
 
